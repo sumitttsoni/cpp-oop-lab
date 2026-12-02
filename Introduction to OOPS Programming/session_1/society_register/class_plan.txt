@@ -1,0 +1,25 @@
+CLASS PLAN: Flat
+
+Class: Flat
+
+Data members (with types):
+- int flat_number       (replaces global array flat_number[5])
+- char name[30]         (replaces global array name[5][30])
+- int maintenance_due   (replaces global array maintenance_due[5])
+
+Member functions (with return types):
+- void show()                (replaces show_all(); shows one flat)
+- void pay_due(int amount)   (replaces pay_due(int index, int amount);
+                              no index needed because the object is one flat)
+
+Replacement list (every item from the C file, once):
+flat_number[5]      -> data member: int flat_number
+name[5][30]         -> data member: char name[30]
+maintenance_due[5]  -> data member: int maintenance_due
+show_all()          -> member function: void show()
+pay_due()           -> member function: void pay_due(int amount)
+bad_discount()      -> removed. The data members will be private, so
+                       outside code cannot change them directly. Only
+                       pay_due() can change the due, and it checks the amount.
+main()              -> stays outside the class. It creates 5 Flat objects
+                       and calls show() and pay_due() on them.
